@@ -1,0 +1,7 @@
+# robots.txt — BCA Classes in Ranchi
+# EDIT the Sitemap URL to your live domain.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://www.example.com/sitemap.xml

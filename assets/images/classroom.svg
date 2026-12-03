@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 460" role="img"
+     aria-label="Illustration of BCA students learning programming in a classroom in Ranchi">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef3fc"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="board" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#123a8c"/>
+      <stop offset="1" stop-color="#0d2a66"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="540" height="460" rx="18" fill="url(#sky)"/>
+
+  <!-- code board -->
+  <rect x="54" y="40" width="432" height="182" rx="14" fill="url(#board)"/>
+  <circle cx="76" cy="62" r="4" fill="#5b78c4"/><circle cx="90" cy="62" r="4" fill="#5b78c4"/><circle cx="104" cy="62" r="4" fill="#5b78c4"/>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15">
+    <text x="78" y="102" fill="#9fc0ff">int main() {</text>
+    <text x="98" y="128" fill="#e6eefc">printf("BCA Classes</text>
+    <text x="98" y="150" fill="#e6eefc">in Ranchi");</text>
+    <text x="98" y="176" fill="#8fd6a8">return 0;</text>
+    <text x="78" y="200" fill="#9fc0ff">}</text>
+  </g>
+
+  <!-- floating accent chip -->
+  <g transform="translate(392,180)">
+    <rect x="0" y="0" width="120" height="40" rx="12" fill="#ffffff" stroke="#e4e8ef"/>
+    <circle cx="22" cy="20" r="9" fill="#e5791b"/>
+    <text x="40" y="25" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#16202e">Theory + Lab</text>
+  </g>
+
+  <!-- desks + students -->
+  <g>
+    <rect x="70" y="322" width="150" height="16" rx="6" fill="#123a8c"/>
+    <rect x="240" y="322" width="150" height="16" rx="6" fill="#123a8c"/>
+    <rect x="410" y="322" width="110" height="16" rx="6" fill="#123a8c"/>
+
+    <rect x="104" y="296" width="72" height="26" rx="4" fill="#5a6b84"/>
+    <rect x="274" y="296" width="72" height="26" rx="4" fill="#5a6b84"/>
+    <rect x="436" y="296" width="60" height="26" rx="4" fill="#5a6b84"/>
+
+    <g>
+      <circle cx="118" cy="266" r="17" fill="#e5791b"/>
+      <path d="M96 322v-8c0-14 12-22 22-22s22 8 22 22v8Z" fill="#1a4fb4"/>
+    </g>
+    <g>
+      <circle cx="292" cy="266" r="17" fill="#1a4fb4"/>
+      <path d="M270 322v-8c0-14 12-22 22-22s22 8 22 22v8Z" fill="#e5791b"/>
+    </g>
+    <g>
+      <circle cx="452" cy="266" r="17" fill="#123a8c"/>
+      <path d="M430 322v-8c0-14 12-22 22-22s22 8 22 22v8Z" fill="#1a4fb4"/>
+    </g>
+  </g>
+
+  <text x="270" y="392" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif"
+        font-size="21" font-weight="800" fill="#16202e">BCA Classes in Ranchi</text>
+  <text x="270" y="418" text-anchor="middle" font-family="Inter, Arial, sans-serif"
+        font-size="13" fill="#6b7688">Subjects · Programming · Practical · Exams</text>
+</svg>
