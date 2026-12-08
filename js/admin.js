@@ -1,4 +1,25 @@
 (() => {
+  const sidebarToggle = document.querySelector(".admin-sidebar-toggle");
+  if (sidebarToggle) {
+    sidebarToggle.addEventListener("click", () => {
+      const isExpanded = sidebarToggle.getAttribute("aria-expanded") === "true";
+      document.body.classList.toggle("admin-sidebar-collapsed", isExpanded);
+      sidebarToggle.setAttribute("aria-expanded", String(!isExpanded));
+      sidebarToggle.setAttribute("aria-label", isExpanded ? "Show sidebar" : "Hide sidebar");
+    });
+  }
+
+  const passwordToggle = document.querySelector(".password-toggle");
+  const passwordField = document.getElementById("admin-password");
+  if (passwordToggle && passwordField) {
+    passwordToggle.addEventListener("click", () => {
+      const isVisible = passwordField.type === "text";
+      passwordField.type = isVisible ? "password" : "text";
+      passwordToggle.setAttribute("aria-pressed", String(!isVisible));
+      passwordToggle.setAttribute("aria-label", isVisible ? "Show password" : "Hide password");
+    });
+  }
+
   const form = document.getElementById("blog-post-form");
   if (!form) return;
 
@@ -15,7 +36,6 @@
   const thumbnail = document.getElementById("blog-thumbnail-input");
   const thumbnailAlt = form.querySelector('[name="post_thumbnail_alt"]');
   const slugPreview = document.getElementById("serp-url");
-  let slugEdited = Boolean(slug && slug.value.trim());
   let previewUrl = "";
   let savedRange = null;
 
@@ -89,6 +109,9 @@
     temporary.innerHTML = html.replace(/<\/(p|div|h[1-6]|li|blockquote)>/gi, "\n").replace(/<br\s*\/?\s*>/gi, "\n");
     return temporary.textContent || "";
   }
+  function plainTextHtml(value) {
+    return value.split(/\r\n?|\n/).map((line) => `<p>${escapeHtml(line) || "<br>"}</p>`).join("");
+  }
 
   editor.innerHTML = cleanEditorHtml(body.value);
   if (!editor.textContent.trim() && body.value.trim() && !/<[a-z][\s\S]*>/i.test(body.value)) {
@@ -131,7 +154,6 @@
 
   function updateSeo() {
     const titleValue = title.value.trim();
-    const excerptValue = excerpt.value.trim();
     const bodyValue = editor.innerText || editor.textContent || "";
     const keywordValue = keyword.value.trim().toLowerCase();
     const words = wordsIn(bodyValue);
@@ -140,14 +162,15 @@
     const hasAlt = Boolean(thumbnailAlt.value.trim());
     const checks = {
       title: titleValue.length >= 20 && titleValue.length <= 70,
-      excerpt: excerptValue.length >= 50 && excerptValue.length <= 160,
       keyword: Boolean(keywordValue && `${titleValue} ${bodyValue}`.toLowerCase().includes(keywordValue)),
       body: words >= 300,
       thumbnail: hasThumbnail && hasAlt,
       slug: Boolean(slug.value.trim() || makeSlug(titleValue)),
     };
-    const weights = { title: 20, excerpt: 20, keyword: 15, body: 20, thumbnail: 15, slug: 10 };
-    const score = Object.keys(checks).reduce((sum, key) => sum + (checks[key] ? weights[key] : 0), 0);
+    const weights = { title: 20, keyword: 15, body: 20, thumbnail: 15, slug: 10 };
+    const earned = Object.keys(checks).reduce((sum, key) => sum + (checks[key] ? weights[key] : 0), 0);
+    const maximum = Object.values(weights).reduce((sum, weight) => sum + weight, 0);
+    const score = Math.round((earned / maximum) * 100);
     text(document.getElementById("seo-score"), String(score));
     text(document.getElementById("seo-summary"), score >= 80 ? "Good optimization" : score >= 50 ? "Almost there" : "Needs Optimization");
     text(document.getElementById("seo-audit-label"), score >= 80 ? "SEO looks good" : "Add article details to improve score");
@@ -156,11 +179,8 @@
     });
   }
 
-  title.addEventListener("input", () => {
-    if (!slugEdited) slug.value = makeSlug(title.value);
-    updatePreview();
-  });
-  slug.addEventListener("input", () => { slugEdited = Boolean(slug.value.trim()); updatePreview(); });
+  title.addEventListener("input", updatePreview);
+  slug.addEventListener("input", updatePreview);
   [excerpt, status, category, seoTitle, seoDescription, keyword, thumbnailAlt].forEach((field) => {
     field.addEventListener("input", updatePreview);
     field.addEventListener("change", updatePreview);
@@ -240,7 +260,13 @@
   });
   editor.addEventListener("paste", (event) => {
     event.preventDefault();
-    document.execCommand("insertText", false, event.clipboardData.getData("text/plain"));
+    rememberSelection();
+    const clipboard = event.clipboardData;
+    if (!clipboard) return;
+    const pastedHtml = clipboard.getData("text/html");
+    const cleanedHtml = pastedHtml ? cleanEditorHtml(pastedHtml) : "";
+    const pastedText = clipboard.getData("text/plain") || (pastedHtml ? plainText(pastedHtml) : "");
+    if (cleanedHtml || pastedText) insertHtml(cleanedHtml || plainTextHtml(pastedText));
   });
   document.querySelectorAll("[data-word-command]").forEach((button) => {
     button.addEventListener("mousedown", (event) => event.preventDefault());
@@ -293,19 +319,34 @@
   document.querySelectorAll("[data-word-color]").forEach((input) => {
     input.addEventListener("input", () => { restoreSelection(); document.execCommand(input.dataset.wordColor, false, input.value); body.value = editor.innerHTML; updatePreview(); });
   });
+  const wordToolbars = {
+    home: document.querySelector(".word-home-toolbar"),
+    insert: document.querySelector(".word-insert-toolbar"),
+    layout: document.querySelector(".word-layout-toolbar"),
+    tools: document.querySelector(".word-more-toolbar"),
+    styles: document.querySelector(".word-formatting-toolbar"),
+    structure: document.querySelector(".word-structure-toolbar"),
+  };
+  function selectWordTab(selectedTab) {
+    const activeToolbar = wordToolbars[selectedTab];
+    if (!activeToolbar) return;
+    document.querySelectorAll("[data-word-tab]").forEach((item) => {
+      const active = item.dataset.wordTab === selectedTab;
+      item.classList.toggle("is-active", active);
+      item.setAttribute("aria-selected", String(active));
+    });
+    Object.entries(wordToolbars).forEach(([name, toolbar]) => {
+      toolbar.hidden = name !== selectedTab;
+    });
+  }
   document.querySelectorAll("[data-word-tab]").forEach((tab) => {
     tab.addEventListener("click", () => {
       const selectedTab = tab.dataset.wordTab;
-      document.querySelectorAll("[data-word-tab]").forEach((item) => {
-        const active = item === tab;
-        item.classList.toggle("is-active", active);
-        item.setAttribute("aria-selected", String(active));
-      });
-      document.querySelector(".word-home-toolbar").hidden = selectedTab !== "home";
-      document.querySelector(".word-insert-toolbar").hidden = selectedTab !== "insert";
-      document.querySelector(".word-layout-toolbar").hidden = selectedTab !== "layout";
+      if (!wordToolbars[selectedTab]) return;
+      selectWordTab(selectedTab);
     });
   });
+  selectWordTab("home");
   const fontThemes = {
     office: { family: '"Calibri", Arial, sans-serif', size: "16px" },
     classic: { family: '"Georgia", "Times New Roman", serif', size: "17px" },

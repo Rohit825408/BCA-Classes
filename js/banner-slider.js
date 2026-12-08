@@ -33,8 +33,8 @@
     clearInterval(timer);
     if (slides.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       timer = setTimeout(() => {
-        move(1);
-        timer = setInterval(() => move(1), 7000);
+        move(-1);
+        timer = setInterval(() => move(-1), 7000);
       }, initialDelay ? 3000 : 5000);
     }
   }

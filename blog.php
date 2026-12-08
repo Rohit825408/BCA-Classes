@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/config/error-logging.php';
+
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header('Referrer-Policy: strict-origin-when-cross-origin');
@@ -85,8 +87,16 @@ $pageDescription = $selectedPost !== null ? (string) ($selectedPost['seo_descrip
     <a href="index.html" class="public-blog-brand"><span aria-hidden="true">B</span><strong>BCA Classes in Ranchi</strong></a>
     <a href="index.html" class="public-blog-home">Back to home <span aria-hidden="true">→</span></a>
   </header>
+  <section class="page-intro" aria-labelledby="page-intro-title">
+    <div class="container page-intro-inner">
+      <div>
+        <span class="page-intro-kicker"><?= $selectedPost !== null ? blogEscape($selectedPost['category'] ?? 'Study resource') : 'Study resources' ?></span>
+        <h1 id="page-intro-title"><?= $selectedPost !== null ? blogEscape($selectedPost['title']) : 'Insights for your BCA journey' ?></h1>
+      </div>
+      <?php if ($selectedPost === null || !empty($selectedPost['excerpt'])): ?><p class="page-intro-copy"><?= $selectedPost !== null ? blogEscape($selectedPost['excerpt']) : 'Practical guidance, study tips, and updates for BCA students.' ?></p><?php endif; ?>
+    </div>
+  </section>
   <main class="public-blog-main">
-    <div class="public-blog-heading"><span class="section-kicker"><?= $selectedPost !== null ? blogEscape($selectedPost['category'] ?? 'Study resource') : 'Study resources' ?></span><h1><?= $selectedPost !== null ? blogEscape($selectedPost['title']) : 'Insights for your BCA journey' ?></h1><p><?= $selectedPost !== null ? blogEscape($selectedPost['excerpt'] ?? '') : 'Practical guidance, study tips, and updates for BCA students.' ?></p></div>
     <?php if ($posts === []): ?>
       <div class="public-blog-empty"><h2>New resources are on the way</h2><p>Check back soon for study tips and updates from our team.</p></div>
     <?php else: ?>
@@ -95,7 +105,7 @@ $pageDescription = $selectedPost !== null ? (string) ($selectedPost['seo_descrip
           <article class="public-blog-card" id="<?= blogEscape($post['slug'] ?? '') ?>">
             <?php if (!empty($post['thumbnail']) && preg_match('/^[a-f0-9]{32}\.(jpg|png|webp)$/', (string) $post['thumbnail']) === 1): ?><img class="public-blog-thumbnail" src="assets/images/blog/<?= blogEscape($post['thumbnail']) ?>" alt="<?= blogEscape($post['thumbnail_alt'] ?? '') ?>" loading="lazy"><?php endif; ?>
             <div class="public-blog-meta"><span><?= blogEscape($post['category'] ?? 'Study resource') ?><?php if (!empty($post['author'])): ?> · <?= !empty($post['author_link']) ? '<a href="' . blogEscape($post['author_link']) . '" rel="noopener noreferrer">' . blogEscape($post['author']) . '</a>' : blogEscape($post['author']) ?><?php endif; ?></span><time datetime="<?= blogEscape($post['updated_at'] ?? '') ?>"><?= blogEscape(date('d M Y', strtotime((string) ($post['updated_at'] ?? 'now')))) ?></time></div>
-            <?php if ($selectedPost === null): ?><h2><a href="blog.php?post=<?= rawurlencode((string) ($post['slug'] ?? '')) ?>"><?= blogEscape($post['title']) ?></a></h2><?php else: ?><h2><?= blogEscape($post['title']) ?></h2><?php endif; ?>
+            <?php if ($selectedPost === null): ?><h2><a href="blog.php?post=<?= rawurlencode((string) ($post['slug'] ?? '')) ?>"><?= blogEscape($post['title']) ?></a></h2><?php endif; ?>
             <?php if (!empty($post['excerpt']) && $selectedPost === null): ?><p class="public-blog-excerpt"><?= blogEscape($post['excerpt']) ?></p><?php endif; ?>
             <?php if ($selectedPost !== null): ?><div class="public-blog-body"><?= blogFormatBody((string) ($post['body'] ?? '')) ?></div><?php endif; ?>
           </article>

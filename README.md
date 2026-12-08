@@ -15,6 +15,7 @@ api/enquiry.php
 api/csrf.php
 config/database.example.php
 sql/enquiries.sql
+sql/admin_users.sql
 robots.txt
 sitemap.xml
 favicon/favicon.svg
@@ -111,12 +112,23 @@ The dashboard requires PHP and the configured MySQL database containing the
 `bca_enquiries` table from `sql/enquiries.sql`. Configure the database with
 `BCA_DB_HOST`, `BCA_DB_NAME`, `BCA_DB_USER` and `BCA_DB_PASS`, or copy
 `config/database.example.php` to `config/database.local.php` and add the local
-database details. Run `sql/enquiries.sql` against that database.
+database details. Run `sql/enquiries.sql` and `sql/admin_users.sql` against
+that database.
 
-Dashboard login reads accounts from the existing `adminUser` table using its
-`name`, `email`, `password`, `role` and `status` columns. Sign in with the
-account name or email. Only accounts with `role = 'admin'` and `status =
-'active'` can access the dashboard.
+Dashboard login reads accounts from the `adminUser` table using its `name`,
+`email`, `password`, `role` and `status` columns. The
+`sql/admin_users.sql` script creates this table if it does not exist. Add an
+admin account in phpMyAdmin with a unique name and email, a PHP password hash,
+`role` set to `admin`, and `status` set to `active`. Sign in with the account
+name or email.
+
+After generating the password hash below, insert the account in phpMyAdmin's
+SQL tab (replace the sample name, email and hash):
+
+```sql
+INSERT INTO `adminUser` (`name`, `email`, `password`, `role`, `status`)
+VALUES ('Admin Name', 'admin@example.com', 'PASTE_PASSWORD_HASH_HERE', 'admin', 'active');
+```
 
 The `password` column must contain a PHP `password_hash()` value, never a
 plaintext password. Verify the hash format with PHP, for example:
@@ -134,17 +146,34 @@ credentials.
 The `config` directory is blocked from direct web access, and
 `config/*local.php` is excluded from version control.
 
+PHP warnings, notices, and fatal errors are logged to
+`storage/php-error.log`. This file is inside the protected `storage` directory
+and should not be downloadable over HTTP. Make sure the PHP process has write
+permission for `storage`; the log file is created automatically when the first
+PHP error occurs. Check this file in your hosting file manager or through SSH
+after reproducing a problem. Errors remain hidden from visitors.
+
 ## Local preview
 
-Asset paths are relative, so you can just double-click `index.html` to preview the
-static homepage. The Python server below also only previews static files; the
-admin dashboard and PHP enquiry endpoint require PHP and MySQL (for example,
-XAMPP) to be running.
+To test the Blog and Dashboard, run a PHP server from the project root in
+PowerShell:
+
+```
+C:\xampp\php\php.exe -S 127.0.0.1:8000 -t .
+```
+
+Then open `http://127.0.0.1:8000`. Do not open `index.html` directly with
+`file://` or use the Python server for PHP pages; PHP will not execute in those
+modes, and the browser may display or download the PHP source. The Dashboard
+also requires the configured MySQL database described above.
+
+For a static-only homepage preview, you can still use Python:
 
 ```
 python -m http.server 8000
-# then open http://localhost:8000
 ```
+
+Then open `http://localhost:8000`.
 
 ## SEO notes
 

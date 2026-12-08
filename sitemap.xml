@@ -2,30 +2,18 @@
 <!--
   Sitemap for BCA Classes in Ranchi.
   EDIT every <loc> to your live domain and update <lastmod> when content changes.
-  Only the homepage exists today. The commented URLs are planned pages —
-  uncomment each one ONLY after the real page is published (no empty/doorway pages).
+  Public pages for the main navigation.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.example.com/</loc>
-    <lastmod>2026-09-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
-
-  <!--
-  <url><loc>https://www.example.com/bca-classes-ranchi/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.example.com/bca-subjects/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.example.com/c-programming-for-bca/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.example.com/java-for-bca/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.example.com/python-for-bca/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.example.com/data-structures-for-bca/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.example.com/dbms-for-bca/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.example.com/operating-system-for-bca/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.example.com/computer-networks-for-bca/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.example.com/bca-practical-classes/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.example.com/bca-exam-preparation/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.example.com/bca-project-guidance/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.example.com/blog/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  -->
+  <url><loc>https://www.example.com/curriculum.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.example.com/practical-lab.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.example.com/projects.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.example.com/faq.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.example.com/blog.php</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
 </urlset>

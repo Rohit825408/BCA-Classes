@@ -256,25 +256,50 @@ function initCounters() {
    9. PREFILL ENQUIRY FROM COURSE / SEMESTER CTAs
    ========================================================= */
 function initEnquiryPrefill() {
+  const applyToSelects = (semSelect, subjSelect, sem, subj) => {
+    if (sem && semSelect) semSelect.value = sem;
+    if (subj && subjSelect) {
+      const directMatch = Array.from(subjSelect.options).find(opt => opt.value === subj || opt.text === subj);
+      if (directMatch) {
+        subjSelect.value = directMatch.value;
+      } else if (/project/i.test(subj)) {
+        subjSelect.value = "BCA Project Mentoring";
+      } else if (/full/i.test(subj)) {
+        subjSelect.value = "Full Semester BCA Tuition";
+      } else {
+        subjSelect.value = "Single Subject / Other";
+      }
+    }
+  };
+
+  const applyPrefill = (sem, subj) => {
+    applyToSelects($("#f-semester"), $("#f-subject"), sem, subj);
+    const heroForm = $("#hero-counselling-form");
+    if (heroForm) {
+      applyToSelects(
+        heroForm.querySelector('[name="current_semester"]'),
+        heroForm.querySelector('[name="interested_course"]'),
+        sem,
+        subj
+      );
+    }
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  applyPrefill(params.get("semester"), params.get("subject"));
+
   $$("[data-prefill-subject], [data-prefill-semester]").forEach(el => {
     el.addEventListener("click", () => {
       const sem = el.getAttribute("data-prefill-semester");
       const subj = el.getAttribute("data-prefill-subject");
-      const semSelect = $("#f-semester");
-      const subjSelect = $("#f-subject");
-      if (sem && semSelect) semSelect.value = sem;
-      if (subj && subjSelect) {
-        const directMatch = Array.from(subjSelect.options).find(opt => opt.value === subj || opt.text === subj);
-        if (directMatch) {
-          subjSelect.value = directMatch.value;
-        } else if (/project/i.test(subj)) {
-          subjSelect.value = "BCA Project Mentoring";
-        } else if (/full/i.test(subj)) {
-          subjSelect.value = "Full Semester BCA Tuition";
-        } else {
-          subjSelect.value = "Single Subject / Other";
-        }
+      if ($("#f-semester") || $("#f-subject")) {
+        applyPrefill(sem, subj);
+        return;
       }
+      const destination = new URL(el.href, window.location.href);
+      if (sem) destination.searchParams.set("semester", sem);
+      if (subj) destination.searchParams.set("subject", subj);
+      el.href = destination.href;
     });
   });
 }
